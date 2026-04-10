@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  lending-bot:
+    build: .
+    container_name: bfx-lending-bot
+    restart: unless-stopped
+
+    # Load env from .env
+    env_file:
+      - .env
+
+    # Persist logs
+    volumes:
+      - ./logs:/app/logs
+
+    # Resource limits (limit runaway memory use)
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+          cpus: "0.5"
+
+    # Docker log driver
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
